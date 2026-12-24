@@ -12,8 +12,8 @@
    · 교육비 세액공제: 교육비 × 15% (1인당 한도 미적용)
    · 월세 세액공제 (조특법 제95조의2): 총급여 5,500만원 이하 17%, 8,000만원 이하 15%,
      월세액 연 1,000만원 한도, 총급여 8,000만원 초과 시 0
-   · 연금저축·IRP 세액공제: 납입액 연 900만원 한도, 총급여 5,500만원 이하 13.2%, 초과 16.5%
-     (지방소득세 포함 비율)
+   · 연금저축·IRP 세액공제 (소득세법 제59조의3): 납입액 연 900만원 한도,
+     총급여 5,500만원 이하 16.5%, 5,500만원 초과 13.2% (지방소득세 포함 비율)
    · 종합소득세 기본세율 (소득세법 제55조): 6%~45% 누진, 누진공제는 국세청 표 기준
    계산 코어는 window.YearEndTaxCalc 로 노출됩니다.
    ========================================================================== */
@@ -36,8 +36,10 @@
     rentLimit: 1000,
     rentCutHigh: 8000,
     rentCutLow: 5500,
-    pensionRateLow: 0.132,
-    pensionRateHigh: 0.165,
+    // 연금저축·IRP 세액공제율 (소득세법 제59조의3, 지방소득세 포함)
+    // 총급여 5,500만원 이하 16.5% · 5,500만원 초과 13.2%
+    pensionRateUnder: 0.165,
+    pensionRateOver: 0.132,
     pensionLimit: 900,
     pensionCut: 5500
   };
@@ -148,8 +150,8 @@
     var rentBase = Math.min(rent, CONST.rentLimit);
     var rentCredit = (rentOk && rentRate > 0) ? rentBase * rentRate : 0;
 
-    // 세액공제 — 연금저축·IRP
-    var pensionRate = gross <= CONST.pensionCut ? CONST.pensionRateLow : CONST.pensionRateHigh;
+    // 세액공제 — 연금저축·IRP (총급여 5,500만원 이하 16.5%, 초과 13.2%)
+    var pensionRate = gross <= CONST.pensionCut ? CONST.pensionRateUnder : CONST.pensionRateOver;
     var pensionBase = Math.min(pension, CONST.pensionLimit);
     var pensionCredit = pensionBase * pensionRate;
 

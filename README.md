@@ -248,9 +248,15 @@ CHROME_BIN=/경로/크롬 python3 tests/capture.py && python3 tests/verify.py
 |---|---|---|---|
 | `/` | 전기요금·도시가스 난방비 | `app.js` → `EnergyCalc` | 한전 주택용 요금표 · 도시가스 2026-12 단가 |
 | `/car-tax/` | 자동차세 연납 할인 계산기 | `car-tax/app.js` → `CarTaxCalc` | 지방세법 제127·128조, 시행령 제122·125조(공제이자율 5%), 지방교육세 30%, 차령 경감 3년차 5%·최대 50% |
-| `/year-end-tax/` | 연말정산 환급액 간이 계산기 | `year-end-tax/app.js` → `YearEndTaxCalc` | 2026년 귀속 국세청 기준 — 근로소득공제·기본공제 150만원·신용카드 25% 초과분 15%(한도 300/250만원)·의료비 3% 초과분 15%·교육비 15%·월세 17%/15%(한도 1,000만원)·연금저축·IRP 13.2%/16.5%(한도 900만원) |
-| `/min-wage/` | 2026 최저시급 주휴수당·월급 계산기 | `min-wage/app.js` → `MinWageCalc` | 2026 최저시급 10,320원(고용노동부 고시 제2025-47호)·월 환산 2,156,880원(209시간)·주 15시간 이상 주휴수당·주휴시간 = min(주간,40)/40×8 |
+| `/year-end-tax/` | 연말정산 환급액 간이 계산기 | `year-end-tax/app.js` → `YearEndTaxCalc` | 2026년 귀속 국세청 기준 — 근로소득공제·기본공제 150만원·신용카드 25% 초과분 15%(한도 300/250만원)·의료비 3% 초과분 15%·교육비 15%·월세 17%/15%(한도 1,000만원)·연금저축·IRP 16.5%(총급여 5,500만원 이하)/13.2%(초과)(한도 900만원, 소득세법 제59조의3) |
+| `/min-wage/` | 2026·2027 최저시급 주휴수당·월급 계산기 | `min-wage/app.js` → `MinWageCalc` | 2027년 최저시급 10,700원(고용노동부 고시 제2026-60호, 2026-08-05)·월 환산 2,236,300원(209시간, 기본값) + 2026년 최저시급 10,320원(고용노동부 고시 제2025-47호)·월 환산 2,156,880원(상단 연도 토글 전환)·주 15시간 이상 주휴수당·주휴시간 = min(주간,40)/40×8 |
 
-- 검증: `work/energy-calculator/tests-cluster/verify_cluster.py` (Python 수기 산식 독립 구현 ↔ 브라우저 app.js 대조 + UI·경계값·가로 넘침·콘솔 검사, 112건 ALL PASS). 증빙 스크린샷은 `work/energy-calculator/proof-car-tax.png`, `proof-year-end-tax.png`, `proof-min-wage.png`.
+- 검증: `work/energy-calculator/tests-cluster/verify_cluster.py` (Python 수기 산식 독립 구현 ↔ 브라우저 app.js 대조 + UI·경계값·가로 넘침·콘솔 검사, 141건 ALL PASS). 증빙 스크린샷은 `work/energy-calculator/proof-car-tax.png`, `proof-year-end-tax.png`, `proof-min-wage.png`.
 - `sitemap.xml` lastmod 2026-12-24 · canonical/OG/Twitter/JSON-LD(WebApplication+FAQPage) 각 페이지 URL에 맞게 설정.
 - 주의: 연말정산·자동차세 결과는 참고용 추정이며, 세법·요금표 개정 시 해당 페이지의 `app.js` 상수와 출처 날짜를 함께 갱신하세요.
+
+### 2026-12-24 긴급 핫픽스
+
+- `/year-end-tax/`: 연금저축·IRP 세액공제율이 거꾸로 들어가 있던 것을 바로잡았습니다. 소득세법 제59조의3(지방소득세 포함) — **총급여 5,500만원 이하 16.5%, 5,500만원 초과 13.2%**. 상수명도 `pensionRateUnder`(0.165)·`pensionRateOver`(0.132)로 정리하고 본문·FAQ·JSON-LD·푸터 고지의 표기도 모두 수정했습니다.
+- `/min-wage/`: 2027년 최저시급 10,700원(월 환산 2,236,300원, 고용노동부 고시 제2026-60호, 2026-08-05, 2027.1.1~12.31 적용)을 추가하고 기본값으로 전환했습니다. 상단에 `2027년 · 10,700원 (기본)` / `2026년 · 10,320원` 연도 토글을 두어 두 해 기준을 모두 계산할 수 있고, `<title>`·h1·meta·OG·FAQ·JSON-LD에도 2027 최저시급 키워드를 반영했습니다. 내비게이션 라벨은 4개 페이지 모두 `💰 최저시급`으로 정리했습니다.
+- 검증: `verify_cluster.py` 기대값 갱신·연도 전환 케이스 추가 후 ALL PASS. 증빙은 `proof-hotfix-yearend-pension.png`, `proof-hotfix-min-wage-2027.png`.
