@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>전기요금 계산기 | 난방비 예상 요금 바로 계산</title>
+  <meta name="description" content="사용량만 입력하면 주택용 전기요금 누진제와 난방비를 바로 추정해 드립니다.">
+  <meta name="keywords" content="전기요금 계산기, 난방비 계산, 누진세 계산, 겨울 난방비, 전기요 전기세">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#059669">
+  <meta name="author" content="생활요금 계산기">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- 배포 후 아래 4곳의 도메인을 실제 주소로 바꿔 주세요 (canonical, og:url, og:image, twitter:image) -->
+  <link rel="canonical" href="https://catch82.github.io/energy-bill-calc/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="생활요금 계산기">
+  <meta property="og:title" content="전기요금 계산기 | 난방비 예상 요금 바로 계산">
+  <meta property="og:description" content="사용량만 입력하면 주택용 전기요금 누진제와 난방비를 바로 추정해 드립니다.">
+  <meta property="og:url" content="https://catch82.github.io/energy-bill-calc/">
+  <meta property="og:image" content="https://catch82.github.io/energy-bill-calc/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="전기요금 계산기 | 난방비 예상 요금 바로 계산">
+  <meta name="twitter:description" content="사용량만 입력하면 주택용 전기요금 누진제와 난방비를 바로 추정해 드립니다.">
+  <meta name="twitter:image" content="https://catch82.github.io/energy-bill-calc/assets/og-image.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 구조화 데이터: 웹 앱 + FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://catch82.github.io/energy-bill-calc/#app",
+        "name": "전기요금 계산기 · 도시가스 난방비 계산기",
+        "url": "https://catch82.github.io/energy-bill-calc/",
+        "description": "사용량만 입력하면 주택용 전기요금 누진제와 도시가스 난방비를 바로 추정해 드리는 무료 계산기입니다.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko-KR",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://catch82.github.io/energy-bill-calc/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "주택용 전기요금 누진제는 어떻게 계산되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "기본요금은 그 달 사용량이 속한 단계(1~3단계)의 금액을 한 번만 내고, 전력량요금은 구간별로 나눠 kWh당 단가를 곱해 더해요. 기타계절(1~6월, 9~12월)은 200kWh·400kWh, 하계(7~8월)는 300kWh·450kWh가 구간 경계이고, 여기에 기후환경요금(9.0원/kWh)과 연료비조정요금(5.0원/kWh)을 더한 뒤 부가가치세 10%와 전력산업기반기금 2.7%가 붙어요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "7~8월(하계)과 다른 달의 전기요금은 왜 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "하계인 7~8월에는 냉방 사용을 고려해 누진 구간이 300kWh·450kWh로 넓어져요. 단가와 기본요금은 같아서 같은 사용량이라도 7~8월에는 더 낮은 단계가 적용돼 요금이 적게 나와요. 반대로 12~2월 겨울은 기타계절 구간(200·400kWh) 그대로이고, 월 1,000kWh를 넘는 초과분에만 슈퍼유저 요금(kWh당 저압 736.2원, 고압 601.3원)이 붙어요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "저압과 고압은 뭐가 다른가요? 우리 집은 어디에 해당하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "고압은 고압으로 전기를 공급받는 가정용 고객(아파트 단지 단일계약 등)에 적용되고, 기본요금과 전력량요금이 저압보다 낮아요. 아파트라도 세대별 개별 계약이면 저압 요금이 적용될 수 있으니 고지서의 계약종별이나 관리사무소에서 확인하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "도시가스 요금에서 m³와 MJ는 어떻게 다른가요? 지역마다 요금이 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "계량기는 사용량을 m³로 표시하고 요금은 열량 단위인 MJ로 부과돼요. m³에 열량계수(이 계산기는 약 42.5MJ/m³로 추정)와 보정계수를 곱해 사용열량(MJ)을 구한 뒤 MJ당 단가를 곱해요. 도매요금은 전국이 같지만 소매 공급비용은 지역·공급사마다 달라요. 이 계산기는 9개 시·도 대표 공급사의 2026년 12월 기준 주택용 단가를 쓰며, 직접 입력에서 내 고지서의 단가와 기본요금으로 바꿀 수 있어요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "복지할인(대가족·기초생활수급자 등)은 자동으로 적용되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 장애인·기초생활수급자·차상위계층·대가족(5인 이상)·3자녀 이상·출산가구 등은 한전ON이나 고객센터(123)에 신청해야 매달 할인이 적용돼요. 이 계산기의 할인은 신청이 끝난 경우의 예상 감액이에요."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="생활요금 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <span class="brand-name">생활요금 계산기</span>
+      </a>
+      <p class="header-meta">요금표 확인 <strong>2026. 12. 24.</strong></p>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- 1. 제목 · 한 줄 설명 -->
+    <section class="hero">
+      <p class="eyebrow">2026년 12월 · 2027년 1분기 요금표 반영</p>
+      <h1>전기요금 계산기<span class="h1-sub">난방비 예상 요금 바로 계산</span></h1>
+      <p class="lead">사용량만 입력하면 주택용 전기요금 누진제와 도시가스 난방비를 바로 추정해 드립니다. 한국전력·도시가스 공식 요금표를 확인해 반영했어요.</p>
+      <ul class="hero-chips">
+        <li>한전 주택용 요금표 (2026.12 확인)</li>
+        <li>도시가스 9개 지역 단가 (2026.12)</li>
+        <li>모바일·PC 무료</li>
+      </ul>
+    </section>
+
+    <!-- 공정위 대가성 문구 안내 자리 (제휴 링크 게재 시 이 블록을 교체) -->
+    <div class="disclosure disclosure-top" data-disclosure-slot="top">
+      <strong>운영 안내</strong> · 이 페이지에는 광고(애드센스)와 제휴 링크(쿠팡 파트너스)가 들어갈 수 있어요. 제휴 링크가 게재되면 해당 영역에 「이 페이지는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다」 고지 문구가 표시됩니다. <strong>현재는 연결된 제휴 링크가 없습니다.</strong>
+    </div>
+
+    <!-- 애드센스 예약 영역 (상단) — 비어 있으면 hidden 으로 레이아웃을 차지하지 않습니다.
+         승인 후: hidden 속성을 지우고 아래 div 안에 애드센스 ins 코드를 넣으세요.
+         예: <div class="ad-slot" data-ad-slot="top"><ins class="adsbygoogle" ...></ins></div> -->
+    <div class="ad-slot" data-ad-slot="top" hidden><!-- ADSENSE_TOP --></div>
+
+    <!-- 2. 계산기 (탭 2개) -->
+    <div class="calc-card">
+      <div class="tablist" role="tablist" aria-label="계산기 선택">
+        <button class="tab" type="button" role="tab" id="tab-electric" aria-selected="true" aria-controls="panel-electric" data-tab="electric">
+          <span class="tab-emoji" aria-hidden="true">⚡</span> 주택용 전기요금
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-gas" aria-selected="false" aria-controls="panel-gas" data-tab="gas" tabindex="-1">
+          <span class="tab-emoji" aria-hidden="true">🔥</span> 도시가스 난방비
+        </button>
+      </div>
+
+      <!-- ===================== 탭 1: 전기요금 ===================== -->
+      <section id="panel-electric" class="panel" role="tabpanel" aria-labelledby="tab-electric">
+        <div class="calc-grid">
+          <form class="inputs" id="elec-form" novalidate>
+            <div class="field">
+              <div class="field-label">
+                <label for="elec-month">사용 월</label>
+                <span class="field-hint" id="elec-season-hint">기타계절 구간</span>
+              </div>
+              <select class="select" id="elec-month" name="month">
+                <option value="1">1월</option>
+                <option value="2">2월</option>
+                <option value="3">3월</option>
+                <option value="4">4월</option>
+                <option value="5">5월</option>
+                <option value="6">6월</option>
+                <option value="7">7월 (하계)</option>
+                <option value="8">8월 (하계)</option>
+                <option value="9">9월</option>
+                <option value="10">10월</option>
+                <option value="11">11월</option>
+                <option value="12" selected>12월</option>
+              </select>
+              <p class="hint-line" id="elec-month-note"></p>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">
+                <span id="elec-contract-label">계약 종별</span>
+                <span class="field-hint">고지서의 계약종별 확인</span>
+              </div>
+              <div class="seg" role="radiogroup" aria-labelledby="elec-contract-label">
+                <input type="radio" name="elec-contract" id="contract-low" value="low" checked>
+                <label for="contract-low">저압<small>일반 가정</small></label>
+                <input type="radio" name="elec-contract" id="contract-high" value="high">
+                <label for="contract-high">고압<small>고압 공급 아파트 등</small></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">
+                <label for="elec-usage">월 사용량</label>
+                <span class="field-hint">고지서의 사용량(kWh)</span>
+              </div>
+              <div class="usage-input">
+                <input class="input" id="elec-usage" type="number" inputmode="numeric" min="0" max="3000" step="1" value="350" aria-describedby="elec-usage-help">
+                <span class="suffix">kWh</span>
+              </div>
+              <input id="elec-usage-range" class="range" type="range" min="0" max="1000" step="10" value="350" aria-label="월 사용량 슬라이더 (kWh)">
+              <div class="range-scale" aria-hidden="true">
+                <span>0</span><span>200</span><span>400</span><span>600</span><span>800</span><span>1,000</span>
+              </div>
+              <p class="hint-line" id="elec-usage-help">슬라이더는 0~1,000kWh, 1,000kWh를 넘으면 숫자로 직접 입력하세요.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <div class="field-label">
+                  <label for="elec-household">가구원 수</label>
+                </div>
+                <select class="select" id="elec-household">
+                  <option value="1">1인</option>
+                  <option value="2">2인</option>
+                  <option value="3">3인</option>
+                  <option value="4">4인</option>
+                  <option value="5">5인 이상</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="field-label">
+                  <label for="elec-discount">할인 선택</label>
+                </div>
+                <select class="select" id="elec-discount">
+                  <option value="none">할인 없음</option>
+                  <option value="family">대가족·다자녀·출산가구 (30%)</option>
+                  <option value="basic_medical">기초생활 수급자 (생계·의료)</option>
+                  <option value="basic_housing">기초생활 수급자 (주거·교육)</option>
+                  <option value="near_poor">차상위계층</option>
+                  <option value="disabled">중증 장애인·유공자</option>
+                </select>
+              </div>
+            </div>
+            <p class="hint-line" id="elec-discount-note"></p>
+
+            <div class="field">
+              <div class="field-label">
+                <label for="elec-last">지난달 사용량 <span style="font-weight:500;color:#64748b">(선택)</span></label>
+                <span class="field-hint">지난달 고지서의 kWh</span>
+              </div>
+              <div class="input-suffix">
+                <input class="input" id="elec-last" type="number" inputmode="numeric" min="0" max="3000" step="1" placeholder="예: 280">
+                <span class="suffix">kWh</span>
+              </div>
+            </div>
+          </form>
+
+          <div class="outputs">
+            <section class="result-card" aria-live="polite" aria-atomic="true">
+              <div class="result-top">
+                <p class="result-label">이번 달 예상 전기요금</p>
+                <span class="badge" id="elec-tier-badge">2단계</span>
+              </div>
+              <p class="result-amount"><strong id="elec-total">70,640</strong><span class="won">원</span></p>
+              <p class="result-sub" id="elec-sub">350kWh · 저압 · 12월(기타계절) · 할인 없음</p>
+              <p class="result-avg" id="elec-avg">1kWh당 평균 약 201.8원</p>
+
+              <!-- 누진 구간 막대 -->
+              <div class="tierbar" aria-hidden="true">
+                <div class="tierbar-track-wrap">
+                  <div class="tierbar-track" id="elec-tier-track"></div>
+                  <div class="tier-marker" id="elec-tier-marker" style="left:35%">350kWh</div>
+                </div>
+                <div class="tier-scale" id="elec-tier-scale"></div>
+                <div class="tier-legend" id="elec-tier-legend"></div>
+              </div>
+              <p class="tier-msg" id="elec-tier-msg"></p>
+
+              <!-- 지난달 대비 -->
+              <div class="compare" id="elec-compare" hidden>
+                <span class="compare-icon" aria-hidden="true">↔</span>
+                <p id="elec-compare-text"></p>
+              </div>
+
+              <h3 class="result-section-title">요금 상세 내역</h3>
+              <div class="bill-table">
+                <div class="bill-row">
+                  <div class="name">기본요금 <small id="elec-basic-note">2단계 · 201~400kWh</small></div>
+                  <div class="val" id="elec-basic-val">1,600원</div>
+                </div>
+                <div class="bill-row">
+                  <div class="name">전력량요금 <small id="elec-energy-note">200kWh × 120.0원 + 150kWh × 214.6원</small></div>
+                  <div class="val" id="elec-energy-val">56,190원</div>
+                </div>
+                <div class="bill-row">
+                  <div class="name">기후환경요금 <small id="elec-climate-note">350kWh × 9.0원</small></div>
+                  <div class="val" id="elec-climate-val">3,150원</div>
+                </div>
+                <div class="bill-row">
+                  <div class="name">연료비조정요금 <small id="elec-fuel-note">350kWh × 5.0원 (2026 4분기~2027 1분기)</small></div>
+                  <div class="val" id="elec-fuel-val">1,750원</div>
+                </div>
+                <div class="bill-row bill-row--subtotal">
+                  <div class="name">전기요금계 <small>기본요금 + 전력량요금 + 기후환경요금 + 연료비조정요금</small></div>
+                  <div class="val" id="elec-subtotal-val">62,690원</div>
+                </div>
+                <div class="bill-row bill-row--discount" id="elec-discount-row" hidden>
+                  <div class="name">복지·가족 할인 <small id="elec-discount-note-row"></small></div>
+                  <div class="val" id="elec-discount-val">-16,000원</div>
+                </div>
+                <div class="bill-row">
+                  <div class="name">부가가치세 (10%) <small>전기요금계 기준 · 원 미만 반올림</small></div>
+                  <div class="val" id="elec-vat-val">6,269원</div>
+                </div>
+                <div class="bill-row">
+                  <div class="name">전력산업기반기금 (2.7%) <small>전기요금계 기준 · 10원 미만 절사</small></div>
+                  <div class="val" id="elec-fund-val">1,690원</div>
+                </div>
+                <div class="bill-row bill-row--total">
+                  <div class="name">청구 예상액 <small>부가세·기반기금 포함 · 10원 미만 절사</small></div>
+                  <div class="val" id="elec-total-val">70,640원</div>
+                </div>
+              </div>
+              <p class="bill-footnote">TV 수신료, 자동이체 할인, 미납 연체료 등은 포함하지 않았어요. 실제 금액은 검침일·할인 신청 여부에 따라 달라질 수 있는 참고용 계산입니다.</p>
+            </section>
+          </div>
+        </div>
+
+        <!-- 절약 팁 -->
+        <div class="tips-wrap">
+          <h2 class="tips-title"><span class="dots" aria-hidden="true"></span>전기요금 절약 팁 3가지</h2>
+          <ul class="tips">
+            <li class="tip">
+              <span class="tip-num" aria-hidden="true">1</span>
+              <div>
+                <h3>누진 경계선부터 확인하세요</h3>
+                <p>기본요금은 그 달 사용량이 속한 단계 하나로 정해져요. 400kWh(7~8월 450kWh)를 넘는 순간 기본요금이 1,600원에서 7,300원으로 오르니, 경계 근처라면 몇 kWh만 줄여도 체감이 커요.</p>
+              </div>
+            </li>
+            <li class="tip">
+              <span class="tip-num" aria-hidden="true">2</span>
+              <div>
+                <h3>대기전력은 멀티탭으로 한 번에</h3>
+                <p>TV·셋톱박스·컴퓨터·충전기 등은 쓰지 않을 때도 전기를 조금씩 써요. 멀티탭 스위치를 끄거나 개별 스위치를 활용해 보세요.</p>
+              </div>
+            </li>
+            <li class="tip">
+              <span class="tip-num" aria-hidden="true">3</span>
+              <div>
+                <h3>복지·대가족 할인은 신청해야 받아요</h3>
+                <p>5인 이상 가구·3자녀 이상·출산가구·기초생활수급자·차상위계층·중증 장애인 등은 한전ON이나 고객센터(123)에서 신청하면 매달 할인돼요. 자동으로 적용되지 않아요.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== 탭 2: 도시가스 ===================== -->
+      <section id="panel-gas" class="panel" role="tabpanel" aria-labelledby="tab-gas" hidden>
+        <div class="calc-grid">
+          <form class="inputs" id="gas-form" novalidate>
+            <div class="field-group">
+              <div class="field-label">
+                <span id="gas-unit-label">입력 단위</span>
+                <span class="field-hint">계량기 m³ / 고지서 MJ</span>
+              </div>
+              <div class="seg" role="radiogroup" aria-labelledby="gas-unit-label">
+                <input type="radio" name="gas-unit" id="gas-unit-cbm" value="cbm" checked>
+                <label for="gas-unit-cbm">m³<small>계량기 사용량</small></label>
+                <input type="radio" name="gas-unit" id="gas-unit-mj" value="mj">
+                <label for="gas-unit-mj">MJ<small>고지서 사용열량</small></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">
+                <label for="gas-usage">이번 달 사용량</label>
+                <span class="field-hint" id="gas-usage-hint">계량기 지침 차이</span>
+              </div>
+              <div class="usage-input">
+                <input class="input" id="gas-usage" type="number" inputmode="decimal" min="0" max="99999" step="0.1" value="100" aria-describedby="gas-conv-note">
+                <span class="suffix" id="gas-usage-unit">m³</span>
+              </div>
+              <div class="chips" id="gas-presets" style="margin-top:10px">
+                <button class="chip" type="button" data-gas-preset="50">50m³</button>
+                <button class="chip" type="button" data-gas-preset="100">100m³</button>
+                <button class="chip" type="button" data-gas-preset="150">150m³</button>
+                <button class="chip" type="button" data-gas-preset="200">200m³</button>
+              </div>
+              <p class="hint-line" id="gas-conv-note"></p>
+            </div>
+
+            <div class="field" id="gas-factor-field">
+              <div class="field-label">
+                <label for="gas-factor">열량계수 (m³ → MJ 환산)</label>
+                <span class="field-hint">추정값 · 수정 가능</span>
+              </div>
+              <div class="input-suffix">
+                <input class="input" id="gas-factor" type="number" inputmode="decimal" min="30" max="50" step="0.1" value="42.5">
+                <span class="suffix">MJ/m³</span>
+              </div>
+              <p class="hint-line">실제 고지서는 월별 평균열량(보통 42~43MJ/m³)과 보정계수(약 0.99)를 곱해 사용열량을 계산해요.</p>
+            </div>
+
+            <div class="field">
+              <div class="field-label">
+                <label for="gas-region">지역 (공급사)</label>
+                <span class="field-hint" id="gas-region-hint">대표 공급사 기준</span>
+              </div>
+              <select class="select" id="gas-region">
+                <option value="seoul" selected>서울 — 서울도시가스·코원·예스코 등</option>
+                <option value="gyeonggi">경기 — 삼천리·코원에너지서비스 등</option>
+                <option value="incheon">인천 — 인천도시가스·삼천리 등</option>
+                <option value="busan">부산 — 부산도시가스</option>
+                <option value="daegu">대구 — 대성에너지</option>
+                <option value="gwangju">광주 — 해양에너지</option>
+                <option value="daejeon">대전 — CNCITY에너지</option>
+                <option value="ulsan">울산 — 경동도시가스</option>
+                <option value="sejong">세종 — JB·충청에너지 등</option>
+                <option value="custom">직접 입력 (고지서 단가)</option>
+              </select>
+              <p class="hint-line" id="gas-region-detail"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <div class="field-label">
+                  <label for="gas-rate">주택용 단가</label>
+                </div>
+                <div class="input-suffix">
+                  <input class="input" id="gas-rate" type="number" inputmode="decimal" min="0" step="0.0001" value="22.5268">
+                  <span class="suffix">원/MJ</span>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label">
+                  <label for="gas-base">기본요금</label>
+                </div>
+                <div class="input-suffix">
+                  <input class="input" id="gas-base" type="number" inputmode="numeric" min="0" step="10" value="1250">
+                  <span class="suffix">원/월</span>
+                </div>
+              </div>
+            </div>
+            <p class="hint-line">단가는 부가세 별도 금액이에요. 고지서에 찍힌 단가·기본요금으로 직접 고쳐 넣을 수 있어요.</p>
+
+            <div class="field" id="gas-cooking-field" hidden>
+              <div class="field-label">
+                <label for="gas-cooking">취사 단가 (취사·난방 겸용)</label>
+                <span class="field-hint">첫 516MJ에 적용</span>
+              </div>
+              <div class="input-suffix">
+                <input class="input" id="gas-cooking" type="number" inputmode="decimal" min="0" step="0.0001" value="22.0252">
+                <span class="suffix">원/MJ</span>
+              </div>
+              <label class="check-line" for="gas-combined" style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:600;color:#334155;cursor:pointer">
+                <input type="checkbox" id="gas-combined" checked style="width:18px;height:18px;accent-color:#059669">
+                취사·난방 겸용 (516MJ까지 취사 단가, 초과분은 난방 단가)
+              </label>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <div class="field-label">
+                  <label for="gas-pyeong">평수 <span style="font-weight:500;color:#64748b">(선택)</span></label>
+                </div>
+                <div class="input-suffix">
+                  <input class="input" id="gas-pyeong" type="number" inputmode="numeric" min="0" max="200" step="1" placeholder="예: 24">
+                  <span class="suffix">평</span>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label">
+                  <label for="gas-heating">난방 방식</label>
+                </div>
+                <select class="select" id="gas-heating">
+                  <option value="individual" selected>개별 가스보일러</option>
+                  <option value="central">중앙난방 (관리비 부과)</option>
+                  <option value="district">지역난방</option>
+                </select>
+              </div>
+            </div>
+            <div class="note note--amber" id="gas-heating-note" style="margin-top:12px" hidden></div>
+            <p class="hint-line" id="gas-pyeong-tip">평수는 계산에 쓰지 않고, 입력한 사용량을 평당 MJ로 나눠 보여 드려요.</p>
+          </form>
+
+          <div class="outputs">
+            <section class="result-card" aria-live="polite" aria-atomic="true">
+              <div class="result-top">
+                <p class="result-label">이번 달 예상 도시가스 요금 (추정)</p>
+                <span class="badge badge--emerald" id="gas-vat-badge">부가세 포함</span>
+              </div>
+              <p class="result-amount"><strong id="gas-total">106,680</strong><span class="won">원</span></p>
+              <p class="result-sub" id="gas-sub">4,250MJ · 서울 · 부가세 10% 포함</p>
+              <p class="result-avg" id="gas-avg">1MJ당 평균 약 25.1원</p>
+
+              <div class="note note--orange" id="gas-notice" style="margin-top:12px" hidden></div>
+
+              <h3 class="result-section-title">요금 상세 내역 (추정)</h3>
+              <div class="bill-table">
+                <div class="bill-row">
+                  <div class="name">사용열량 <small id="gas-mj-note">100m³ × 42.5MJ/m³</small></div>
+                  <div class="val" id="gas-mj-val">4,250MJ</div>
+                </div>
+                <div class="bill-row">
+                  <div class="name">사용요금 <small id="gas-usage-charge-note">4,250MJ × 22.5268원</small></div>
+                  <div class="val" id="gas-usage-charge-val">95,738원</div>
+                </div>
+                <div class="bill-row">
+                  <div class="name">기본요금 <small id="gas-base-note">가구당 월 기본요금</small></div>
+                  <div class="val" id="gas-base-val">1,250원</div>
+                </div>
+                <div class="bill-row bill-row--subtotal">
+                  <div class="name">공급가액 소계 <small>사용요금 + 기본요금</small></div>
+                  <div class="val" id="gas-subtotal-val">96,988원</div>
+                </div>
+                <div class="bill-row">
+                  <div class="name">부가가치세 (10%) <small>원 미만 절사</small></div>
+                  <div class="val" id="gas-vat-val">9,698원</div>
+                </div>
+                <div class="bill-row bill-row--total">
+                  <div class="name">청구 예상액 <small>부가세 포함 · 10원 미만 절사</small></div>
+                  <div class="val" id="gas-total-val">106,680원</div>
+                </div>
+              </div>
+              <p class="inline-detail" id="gas-pyeong-line" hidden></p>
+              <p class="bill-footnote" id="gas-disclaimer">주택용 도시가스는 계절별 단가 차이가 없어요. 실제 고지서는 월별 평균열량·보정계수·검침일·계절 조정에 따라 달라질 수 있는 참고용 추정입니다.</p>
+            </section>
+          </div>
+        </div>
+
+        <!-- 보일러 절약 팁 -->
+        <div class="tips-wrap">
+          <h2 class="tips-title"><span class="dots" aria-hidden="true"></span>보일러 난방비 절약 팁 3가지</h2>
+          <ul class="tips">
+            <li class="tip">
+              <span class="tip-num" aria-hidden="true">1</span>
+              <div>
+                <h3>외출할 땐 '외출 모드'로 낮게 유지</h3>
+                <p>집을 비울 때 보일러를 완전히 껐다가 차가워진 집을 다시 데우면 에너지가 더 들 수 있어요. 외출 모드로 실내 온도를 낮게 유지하는 편이 보통 효율적이에요(주택 구조·보일러에 따라 차이).</p>
+              </div>
+            </li>
+            <li class="tip">
+              <span class="tip-num" aria-hidden="true">2</span>
+              <div>
+                <h3>실내 18~20℃, 난방수 온도는 낮게</h3>
+                <p>겨울철 적정 실내온도는 18~20℃로 안내돼요. 보일러 난방수 온도를 높게 두지 말고, 생활 시간대에 맞춰 예약 운전을 활용해 보세요.</p>
+              </div>
+            </li>
+            <li class="tip">
+              <span class="tip-num" aria-hidden="true">3</span>
+              <div>
+                <h3>틈새는 막고, 빈 방은 밸브 잠그기</h3>
+                <p>창문·문풍지로 찬 공기 유입을 줄이고, 쓰지 않는 방의 난방 밸브는 잠가 보세요. 가습기를 쓰면 같은 온도에서도 덜 춥게 느껴져요.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- 애드센스 예약 영역 (본문 중간) -->
+    <div class="ad-slot" data-ad-slot="mid" hidden><!-- ADSENSE_MID --></div>
+
+    <!-- 3. 겨울 절약 아이템 추천 (쿠팡 파트너스 자리) -->
+    <section class="section" id="items" aria-labelledby="items-title">
+      <h2 class="section-head" id="items-title"><span class="accent" aria-hidden="true"></span>겨울 절약 아이템 추천</h2>
+      <p class="section-desc">난방비를 줄이는 데 많이 찾는 아이템 3가지를 정리했어요. 아래 카드는 쿠팡 파트너스 제휴 링크를 넣을 자리이며, <strong>현재는 실제 링크가 연결되어 있지 않습니다.</strong></p>
+
+      <!-- 공정위 대가성 문구 자리: 제휴 링크를 넣을 때 이 문구를 그대로 게재하세요. -->
+      <div class="disclosure" data-disclosure-slot="items">
+        <strong>제휴 고지 자리</strong> · 제휴 링크 게재 시: 「이 페이지는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.」 (현재 제휴 링크 미삽입 상태)
+      </div>
+
+      <div class="items-grid">
+        <article class="item-card" data-coupang-slot="electric-blanket">
+          <div class="item-top">
+            <span class="item-icon" aria-hidden="true">🛌</span>
+            <span class="item-tag">전기요</span>
+          </div>
+          <h3>전기요 · 전기장판</h3>
+          <p>방 전체를 데우는 난방 대신 몸에 닿는 부분만 따뜻하게 데워요. 소비전력을 확인하고, 잠잘 때는 낮은 온도로 예약 사용하면 전기요금을 아낄 수 있어요.</p>
+          <div class="item-btn" aria-disabled="true">제휴 링크 준비 중</div>
+          <p class="item-foot">아직 이동할 수 있는 링크가 없어요</p>
+        </article>
+
+        <article class="item-card" data-coupang-slot="heating-tent">
+          <div class="item-top">
+            <span class="item-icon" aria-hidden="true">⛺</span>
+            <span class="item-tag">난방텐트</span>
+          </div>
+          <h3>난방텐트</h3>
+          <p>거실이나 침실에 작은 텐트를 쳐 두면 적은 난방으로도 따뜻한 공간을 만들 수 있어요. 가족 수와 설치할 공간 크기를 먼저 확인하세요.</p>
+          <div class="item-btn" aria-disabled="true">제휴 링크 준비 중</div>
+          <p class="item-foot">아직 이동할 수 있는 링크가 없어요</p>
+        </article>
+
+        <article class="item-card" data-coupang-slot="timer-outlet">
+          <div class="item-top">
+            <span class="item-icon" aria-hidden="true">⏱️</span>
+            <span class="item-tag">타이머 콘센트</span>
+          </div>
+          <h3>타이머 콘센트</h3>
+          <p>전기요·가습기·보일러 등을 정해진 시간에 자동으로 꺼지게 해요. 1,500W 이상 가전은 허용 용량이 되는지 꼭 확인하세요.</p>
+          <div class="item-btn" aria-disabled="true">제휴 링크 준비 중</div>
+          <p class="item-foot">아직 이동할 수 있는 링크가 없어요</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-head" id="faq-title"><span class="accent" aria-hidden="true"></span>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>주택용 전기요금 누진제는 어떻게 계산되나요?</summary>
+          <p class="faq-a">기본요금은 그 달 사용량이 속한 단계(1~3단계)의 금액을 한 번만 내고, 전력량요금은 구간별로 나눠 kWh당 단가를 곱해 더해요. 기타계절(1~6월, 9~12월)은 200kWh·400kWh, 하계(7~8월)는 300kWh·450kWh가 구간 경계이고, 여기에 기후환경요금(9.0원/kWh)과 연료비조정요금(5.0원/kWh)을 더한 뒤 부가가치세 10%와 전력산업기반기금 2.7%가 붙어요.</p>
+        </details>
+        <details>
+          <summary>7~8월(하계)과 다른 달의 전기요금은 왜 다른가요?</summary>
+          <p class="faq-a">하계인 7~8월에는 냉방 사용을 고려해 누진 구간이 300kWh·450kWh로 넓어져요. 단가와 기본요금은 같아서 같은 사용량이라도 7~8월에는 더 낮은 단계가 적용돼 요금이 적게 나와요. 반대로 12~2월 겨울은 기타계절 구간(200·400kWh) 그대로이고, 월 1,000kWh를 넘는 초과분에만 슈퍼유저 요금(kWh당 저압 736.2원, 고압 601.3원)이 붙어요.</p>
+        </details>
+        <details>
+          <summary>저압과 고압은 뭐가 다른가요? 우리 집은 어디에 해당하나요?</summary>
+          <p class="faq-a">고압은 고압으로 전기를 공급받는 가정용 고객(아파트 단지 단일계약 등)에 적용되고, 기본요금과 전력량요금이 저압보다 낮아요. 아파트라도 세대별 개별 계약이면 저압 요금이 적용될 수 있으니 고지서의 계약종별이나 관리사무소에서 확인하세요.</p>
+        </details>
+        <details>
+          <summary>도시가스 요금에서 m³와 MJ는 어떻게 다른가요? 지역마다 요금이 다른가요?</summary>
+          <p class="faq-a">계량기는 사용량을 m³로 표시하고 요금은 열량 단위인 MJ로 부과돼요. m³에 열량계수(이 계산기는 약 42.5MJ/m³로 추정)와 보정계수를 곱해 사용열량(MJ)을 구한 뒤 MJ당 단가를 곱해요. 도매요금은 전국이 같지만 소매 공급비용은 지역·공급사마다 달라요. 이 계산기는 9개 시·도 대표 공급사의 2026년 12월 기준 주택용 단가를 쓰며, 직접 입력에서 내 고지서의 단가와 기본요금으로 바꿀 수 있어요.</p>
+        </details>
+        <details>
+          <summary>복지할인(대가족·기초생활수급자 등)은 자동으로 적용되나요?</summary>
+          <p class="faq-a">아니요. 장애인·기초생활수급자·차상위계층·대가족(5인 이상)·3자녀 이상·출산가구 등은 한전ON이나 고객센터(123)에 신청해야 매달 할인이 적용돼요. 이 계산기의 할인은 신청이 끝난 경우의 예상 감액이에요.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. 출처 · 안내 문구 -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <h2 class="section-head" id="sources-title"><span class="accent" aria-hidden="true"></span>출처와 기준일</h2>
+      <p class="section-desc">모든 단가는 공식 요금표를 직접 확인해 반영했어요. 확인일은 <strong>2026년 12월 24일</strong>입니다.</p>
+
+      <div class="sources-box">
+        <h3>⚡ 전기요금 (한국전력공사)</h3>
+        <ul>
+          <li>한전ON 「한글 전기요금표」 주택용(저압·고압) — <a href="https://online.kepco.co.kr/PRM004D00" target="_blank" rel="noopener noreferrer">online.kepco.co.kr/PRM004D00</a> (확인 2026-12-24)
+            <br>저압 기본요금 910·1,600·7,300원 / 전력량요금 120.0·214.6·307.3원/kWh · 고압 기본요금 730·1,260·6,060원 / 전력량요금 105.0·174.0·242.3원/kWh · 슈퍼유저 736.2 / 601.3원/kWh</li>
+          <li>한국전력 「기본공급약관」 별표1 월간 전기요금표 — 하계 7.1~8.31 구간 300·450kWh, 동계 12.1~2월 말일 1,000kWh 초과분 슈퍼유저 요금</li>
+          <li>한국전력 「2027년 1분기 연료비조정단가 산정내역」 — 2026-12-18 게재·2026-12-21 발표: <strong>+5.0원/kWh</strong> (2026년 4분기와 동일, 19개 분기 연속 상한) · <a href="https://www.kepco.co.kr/home/media/newsroom/notice/list.do" target="_blank" rel="noopener noreferrer">한전 공지사항</a></li>
+          <li>기후환경요금 <strong>9.0원/kWh</strong> (한전 고시, 2023년 1월부터 유지) · 부가가치세 10% (부가가치세법 제30조) · 전력산업기반기금 <strong>2.7%</strong> (전기사업법 시행령 제36조, 2025년 7월 1일 사용분부터)</li>
+          <li>복지할인 한도 — <a href="https://cyber.kepco.co.kr/ckepco/front/CYCOMM00/pop_outer/welfare_total_menu.jsp" target="_blank" rel="noopener noreferrer">한전 사이버지점 복지할인 안내</a> · <a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003" target="_blank" rel="noopener noreferrer">정부24 보조금24</a> (2026-08-14 수정)</li>
+        </ul>
+
+        <h3>🔥 도시가스 (주택용 · 추정)</h3>
+        <ul>
+          <li><a href="https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200012" target="_blank" rel="noopener noreferrer">서울시 물가정보 「도시가스 용도별 소비자요금 조정내역」</a> (2026-11-1 적용) — 주택용 <strong>22.5268원/MJ</strong>, 기본요금 1,250원/월</li>
+          <li><a href="https://www.seoulgas.co.kr/common/print/gasPaymentPrint?gaspaySeq=0000000231" target="_blank" rel="noopener noreferrer">서울도시가스 「가스요금표」(서울)</a> (2026-12-1 시행) — 주택용 취사·난방 22.5268원/MJ (부가세 별도)</li>
+          <li><a href="http://www.citygas.or.kr/info/charge.jsp" target="_blank" rel="noopener noreferrer">한국도시가스협회 「시·도별 도시가스 요금표」</a> — 취사·난방 겸용은 516MJ까지 취사 단가, 초과분은 난방 단가 적용(지역별 상이)</li>
+          <li>지역 공급사 2026년 12월 주택용 단가(부가세 별도, 원/MJ) — 경기 22.6226 · 인천 22.5084 · 부산 23.2186 · 대구 23.7742 · 광주 23.2970(취사 22.0252) · 대전 24.0740(취사 23.2332) · 울산 22.8770 · 세종 24.4906(취사 22.3077)</li>
+          <li>한국가스공사 도시가스용 천연가스 도매요금 (2026-12-1) — 주택용 20.8495원/MJ (전국 공통) · 9개 지역 대표 단가 단순 평균 약 23.27원/MJ (참고)</li>
+        </ul>
+
+        <p class="verified-date">✔ 요금표 확인일 2026. 12. 24. · 도시가스 단가는 매월 1일 변동 가능 · 다음 확인: 2027년 3월(2분기 연료비조정단가 발표 시)</p>
+      </div>
+
+      <div class="disclaimer">
+        <strong>참고용 안내</strong> · 이 계산기는 공개된 요금표를 바탕으로 한 <strong>참고용 추정</strong>이며 실제 청구서와 다를 수 있습니다. 할인·검침일·계절이 걸친 검침 기간·지역 단가·월별 평균열량·계약 방식(종합계약 등)에 따라 달라질 수 있어요. 정확한 금액은 한국전력(국번없이 123) 또는 한전ON(online.kepco.co.kr), 도시가스 공급사 고지서·고객센터에서 확인하세요. 이 페이지는 한국전력공사·도시가스 공급사와 공식 제휴 관계가 없습니다.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-links" aria-label="바로가기">
+        <a href="#top">전기요금 계산기</a>
+        <a href="#items">겨울 절약 아이템</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#sources">출처와 기준일</a>
+      </nav>
+      <p><strong>생활요금 계산기</strong> · 전기요금·도시가스 난방비 예상 계산</p>
+      <p>요금표 확인일 2026. 12. 24. · 계산 결과는 참고용 추정입니다.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="wrap" style="padding:16px">
+      <p class="note note--amber">이 계산기는 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켜 주세요.</p>
+    </div>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
