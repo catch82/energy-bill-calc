@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 배포 후 https://catch82.github.io/energy-bill-calc 을 실제 도메인으로 바꿔 주세요. lastmod 는 요금표 갱신 시 업데이트하세요. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://catch82.github.io/energy-bill-calc/</loc>

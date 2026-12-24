@@ -4,7 +4,7 @@
 
 - 요금표 확인일: **2026년 12월 24일**
 - 반영 기준: 한전 주택용 요금표(2026-12 기준) · 2027년 1분기 연료비조정단가 +5.0원/kWh · 도시가스 주택용 2026년 12월 단가
-- 아직 **배포하지 않았습니다** (재훈 확인 후 진행).
+- **배포 완료 (2026-12-24)**: 메인 https://catch82.github.io/energy-bill-calc/ · 도시가스 탭 바로가기 https://catch82.github.io/energy-bill-calc/?tab=gas · 저장소 https://github.com/catch82/energy-bill-calc (GitHub Pages, `main` / root)
 
 ---
 
@@ -213,6 +213,8 @@ CHROME_BIN=/경로/크롬 python3 tests/capture.py && python3 tests/verify.py
 
 **추천**: 런칭 속도가 우선이면 **GitHub Pages**(이미 `gh` 로그인됨, 저장소 공개만 하면 됨), 검색 유입·트래픽이 커질 가능성을 보고 오래 운영할 거면 **Cloudflare Pages**(대역폭 무제한). 둘 다 도메인·SSL 포함 0원이며, 같은 파일을 그대로 쓸 수 있어 나중에 옮겨도 됩니다.
 
+> **현재 배포 상태**: GitHub Pages(저장소 `catch82/energy-bill-calc`, 브랜치 `main` / `/ (root)`)에 `https://catch82.github.io/energy-bill-calc/`로 배포 완료. 아래 치환 목록은 배포본에 모두 반영돼 있습니다.
+>
 > 하위 경로(`https://<계정>.github.io/energy-calculator/`)에 올리면 `canonical`, `og:url`, `og:image`, `JSON-LD @id/url`, `robots.txt`, `sitemap.xml`의 도메인을 실제 배포 주소로 바꿔야 합니다. (커스텀 도메인을 붙이면 그 도메인으로 치환)
 
 ### 배포 전 치환 목록
