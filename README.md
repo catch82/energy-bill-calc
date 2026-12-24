@@ -237,3 +237,20 @@ CHROME_BIN=/경로/크롬 python3 tests/capture.py && python3 tests/verify.py
 
 ## 9. 변경 이력
 - 2026-12-24: MVP 제작 (합의안 v1 반영, 공식 요금표 2026-12-24 확인, 검증 전부 통과, 배포 미실시)
+
+---
+
+## 계산기 클러스터 3종 추가 (2026-12-24)
+
+같은 저장소의 하위 경로로 계산기 3종을 추가했습니다. 4개 페이지 모두 상단·하단에 서로 이동하는 내비게이션(전기·난방비 / 자동차세 연납 / 연말정산 / 최저시급)이 있고, `sitemap.xml`에 4개 URL이 모두 들어 있습니다. 루트 `index.html`의 `google-site-verification` 메타는 그대로 유지했습니다.
+
+| 경로 | 페이지 | 계산 코어 | 주요 기준 |
+|---|---|---|---|
+| `/` | 전기요금·도시가스 난방비 | `app.js` → `EnergyCalc` | 한전 주택용 요금표 · 도시가스 2026-12 단가 |
+| `/car-tax/` | 자동차세 연납 할인 계산기 | `car-tax/app.js` → `CarTaxCalc` | 지방세법 제127·128조, 시행령 제122·125조(공제이자율 5%), 지방교육세 30%, 차령 경감 3년차 5%·최대 50% |
+| `/year-end-tax/` | 연말정산 환급액 간이 계산기 | `year-end-tax/app.js` → `YearEndTaxCalc` | 2026년 귀속 국세청 기준 — 근로소득공제·기본공제 150만원·신용카드 25% 초과분 15%(한도 300/250만원)·의료비 3% 초과분 15%·교육비 15%·월세 17%/15%(한도 1,000만원)·연금저축·IRP 13.2%/16.5%(한도 900만원) |
+| `/min-wage/` | 2026 최저시급 주휴수당·월급 계산기 | `min-wage/app.js` → `MinWageCalc` | 2026 최저시급 10,320원(고용노동부 고시 제2025-47호)·월 환산 2,156,880원(209시간)·주 15시간 이상 주휴수당·주휴시간 = min(주간,40)/40×8 |
+
+- 검증: `work/energy-calculator/tests-cluster/verify_cluster.py` (Python 수기 산식 독립 구현 ↔ 브라우저 app.js 대조 + UI·경계값·가로 넘침·콘솔 검사, 112건 ALL PASS). 증빙 스크린샷은 `work/energy-calculator/proof-car-tax.png`, `proof-year-end-tax.png`, `proof-min-wage.png`.
+- `sitemap.xml` lastmod 2026-12-24 · canonical/OG/Twitter/JSON-LD(WebApplication+FAQPage) 각 페이지 URL에 맞게 설정.
+- 주의: 연말정산·자동차세 결과는 참고용 추정이며, 세법·요금표 개정 시 해당 페이지의 `app.js` 상수와 출처 날짜를 함께 갱신하세요.

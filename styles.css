@@ -689,7 +689,8 @@ a {
 }
 
 .result-amount #elec-total,
-.result-amount #gas-total {
+.result-amount #gas-total,
+.result-amount .amount-num {
   font-size: clamp(38px, 11vw, 48px);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -1504,5 +1505,337 @@ a {
   .calc-card {
     box-shadow: none;
     border: 0;
+  }
+}
+
+/* ==========================================================================
+   계산기 클러스터 (2026-12-24 추가) — 4종 내비게이션 및 공용 컴포넌트
+   ========================================================================== */
+
+/* ---------- 계산기 전환 내비게이션 ---------- */
+
+.calc-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.calc-nav-inner {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 9px 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.calc-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.calc-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.calc-nav a:hover {
+  border-color: var(--emerald);
+  color: var(--emerald-dark);
+}
+
+.calc-nav a[aria-current="page"] {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+.calc-nav a:focus-visible {
+  outline: 3px solid rgba(5, 150, 105, 0.35);
+  outline-offset: 2px;
+}
+
+.footer-calc-links {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ---------- 공용: 결과 금액(신규 페이지) ---------- */
+
+.result-amount .amount-num--sm {
+  font-size: clamp(30px, 8.6vw, 40px);
+}
+
+/* ---------- 공용: 체크 라인 ---------- */
+
+.check-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #334155;
+  cursor: pointer;
+}
+
+.check-line input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--emerald);
+}
+
+/* ---------- 공용: 비교 표 ---------- */
+
+.cmp-table-wrap {
+  margin-top: 8px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-table th,
+.cmp-table td {
+  padding: 9px 8px;
+  font-size: 12.5px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmp-table th {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-3);
+  border-bottom: 1.5px solid var(--border-strong);
+  background: var(--surface-2);
+}
+
+.cmp-table th:first-child,
+.cmp-table td:first-child {
+  text-align: left;
+}
+
+.cmp-table td {
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.cmp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cmp-table td.save {
+  color: var(--emerald-dark);
+  font-weight: 800;
+}
+
+.cmp-table tr.is-active td {
+  background: var(--emerald-50);
+  color: var(--text);
+}
+
+/* ---------- 공용: 항목별 공제 카드 ---------- */
+
+.credit-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.credit-card {
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.credit-card.is-off {
+  background: var(--surface-2);
+}
+
+.credit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.credit-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.credit-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--emerald-100);
+  color: var(--emerald-dark);
+  white-space: nowrap;
+}
+
+.credit-tag--off {
+  background: var(--surface-3);
+  color: var(--text-3);
+}
+
+.credit-tag--warn {
+  background: var(--amber-50);
+  color: #92400e;
+}
+
+.credit-amount {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.credit-amount.is-zero {
+  color: var(--text-3);
+}
+
+.credit-detail {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+
+.credit-detail strong {
+  color: var(--text-2);
+}
+
+/* ---------- 공용: 미니 요약 박스 ---------- */
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mini-box {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mini-box .k {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.mini-box .v {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-box .v small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.mini-box .v.is-emerald {
+  color: var(--emerald-dark);
+}
+
+.mini-box .v.is-orange {
+  color: var(--orange-dark);
+}
+
+.mini-box .v.is-rose {
+  color: var(--rose-700);
+}
+
+/* ---------- 공용: 시급/프리셋 행 ---------- */
+
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.chip.is-active {
+  border-color: var(--emerald);
+  background: var(--emerald-50);
+  color: var(--emerald-dark);
+}
+
+/* ---------- 공용: schedule/inline 목록 ---------- */
+
+.plain-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.plain-list li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.plain-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.66em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+
+.section--tight {
+  margin-top: 26px;
+}
+
+@media (min-width: 640px) {
+  .mini-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  .calc-nav {
+    display: none !important;
   }
 }
