@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>알바 급여명세서 만들기 | 절약포켓</title>
 <meta name="description" content="알바생도 사장님도 1분 만에 급여명세서 완성. 주휴수당 자동 계산, PNG 저장.">
+<link rel="canonical" href="https://catch82.github.io/energy-bill-calc/paystub/">
+<meta property="og:title" content="알바 급여명세서 만들기 (무료 · 2027 최저시급 10,700원 반영)">
+<meta property="og:description" content="근로기준법 필수 항목·주휴수당·3.3%·4대보험 자동 계산 후 카톡 전송용 PNG 이미지로 바로 저장하세요. 서버 전송 없음.">
+<meta property="og:url" content="https://catch82.github.io/energy-bill-calc/paystub/">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#059669">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J4WM02VE76"></script>
 <script>
@@ -50,6 +55,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible,label:focus-within
 .btn{display:block;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--g);background:var(--g);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;padding:10px 14px}
 .btn.line{background:#fff;color:var(--gd)}
 .btn+.btn{margin-top:10px}
+.cta{display:block;margin-top:14px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--tx)}
+.cta:hover,.cta:focus-visible{border-color:var(--g)}
+.cta small{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:2px}
+.cta strong{display:block;font-size:14.5px;font-weight:800;color:var(--gd);line-height:1.45}
+.cta-note{font-size:11.5px;color:var(--sub);text-align:center;margin-top:6px}
 .radio{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;font-weight:700;font-size:15px;cursor:pointer}
 .radio input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--g)}
 .radio:has(input:checked){border-color:var(--g);background:var(--gl)}
@@ -159,6 +169,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible,label:focus-within
     <button type="button" id="save" class="btn">명세서 PNG 이미지 저장</button>
     <button type="button" id="openImg" class="btn line hidden">저장이 안 되면: 이미지 열어 길게 누르기</button>
     <button type="button" id="pro" class="btn line">직원 여러 명 저장·매달 자동 발송 (월 4,900원 오픈 예정)</button>
+    <a id="kmongCta" class="cta" href="https://kmong.com/gig/937795" target="_blank" rel="noopener">
+      <small>직접 엑셀로 정리하고 싶다면 →</small>
+      <strong>한눈에 보는 가계부·예산 엑셀 템플릿 보기 (크몽 · 9,000원)</strong>
+    </a>
+    <p class="cta-note">외부 페이지(크몽)로 이동합니다.</p>
   </main>
 
   <p class="privacy">입력하신 정보는 브라우저에서만 처리되며 서버로 전송되지 않습니다</p>
@@ -384,6 +399,7 @@ function save(){
       var a=document.createElement('a');a.href=lastUrl;a.download=file;
       document.body.appendChild(a);a.click();a.remove();
       $('openImg').classList.remove('hidden');
+      if(typeof gtag==='function')gtag('event','paystub_png_download',{year:year});
     },'image/png');
   }
   btn.disabled=true;
@@ -419,7 +435,13 @@ $('save').addEventListener('click',save);
 var opener=null;
 function open(id){opener=document.activeElement;$(id).classList.remove('hidden');$(id).querySelector('[data-close]').focus();}
 function close(){document.querySelectorAll('.modal').forEach(function(m){m.classList.add('hidden');});if(opener)opener.focus();}
-$('pro').addEventListener('click',function(){open('proModal');});
+$('pro').addEventListener('click',function(){
+  if(typeof gtag==='function')gtag('event','paystub_pro_interest',{year:year});
+  open('proModal');
+});
+$('kmongCta').addEventListener('click',function(){
+  if(typeof gtag==='function')gtag('event','kmong_cta_click',{source:'paystub'});
+});
 $('openImg').addEventListener('click',function(){
   // data URL: 인앱 브라우저의 길게 누르기 저장 호환
   $('imgPreview').src=drawSlip(calc(),meta()).toDataURL('image/png');open('imgModal');
