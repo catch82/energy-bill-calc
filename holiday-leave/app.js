@@ -12,7 +12,7 @@
   var WD_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
   var SITE = 'https://catch82.github.io/energy-bill-calc/holiday-leave/';
 
-  /* 2027년 관공서 공휴일 24일 (일요일 제외) — kind: 'holiday' 일반 공휴일 / 'sub' 대체공휴일 */
+  /* 2027년 관공서 공휴일 24일 (일요일 4일·토요일 5일·평일 15일 포함) — kind: 'holiday' 일반 공휴일 / 'sub' 대체공휴일 */
   var HOLIDAYS = [
     { date: '2027-01-01', name: '신정', short: '신정', group: '신정', sub: '1월 1일', kind: 'holiday' },
     { date: '2027-02-06', name: '설날 연휴', short: '설날', group: '설날', sub: '음력 12월 30일 · 설날 전날', kind: 'holiday' },
