@@ -20,7 +20,13 @@
   </url>
   <url>
     <loc>https://catch82.github.io/energy-bill-calc/min-wage/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://catch82.github.io/energy-bill-calc/paystub/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

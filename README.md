@@ -260,3 +260,9 @@ CHROME_BIN=/경로/크롬 python3 tests/capture.py && python3 tests/verify.py
 - `/year-end-tax/`: 연금저축·IRP 세액공제율이 거꾸로 들어가 있던 것을 바로잡았습니다. 소득세법 제59조의3(지방소득세 포함) — **총급여 5,500만원 이하 16.5%, 5,500만원 초과 13.2%**. 상수명도 `pensionRateUnder`(0.165)·`pensionRateOver`(0.132)로 정리하고 본문·FAQ·JSON-LD·푸터 고지의 표기도 모두 수정했습니다.
 - `/min-wage/`: 2027년 최저시급 10,700원(월 환산 2,236,300원, 고용노동부 고시 제2026-60호, 2026-08-05, 2027.1.1~12.31 적용)을 추가하고 기본값으로 전환했습니다. 상단에 `2027년 · 10,700원 (기본)` / `2026년 · 10,320원` 연도 토글을 두어 두 해 기준을 모두 계산할 수 있고, `<title>`·h1·meta·OG·FAQ·JSON-LD에도 2027 최저시급 키워드를 반영했습니다. 내비게이션 라벨은 4개 페이지 모두 `💰 최저시급`으로 정리했습니다.
 - 검증: `verify_cluster.py` 기대값 갱신·연도 전환 케이스 추가 후 ALL PASS. 증빙은 `proof-hotfix-yearend-pension.png`, `proof-hotfix-min-wage-2027.png`.
+
+## 알바 급여명세서 앱 추가 (2026-12-25)
+
+- `/paystub/` — `알바 급여명세서 만들기 | 절약포켓` (단일 정적 HTML, 원본 `work/paystub-app/index.html`). 2027년 최저시급 10,700원 기본값·주 5일×8시간 풀타임 기준 월 소정 209시간 = 2,236,300원. GA4 `G-J4WM02VE76` 포함, 상·하단 `← 2027 최저시급 계산기` 링크는 `https://catch82.github.io/energy-bill-calc/min-wage/`를 가리킵니다.
+- `/min-wage/` — 계산기 아래에 `사장님이세요? → 알바 급여명세서 무료 만들기` 배너(`../paystub/`)와 푸터 `알바 급여명세서 만들기` 링크를 추가했습니다. 배너 스타일은 `styles.css`의 `.paystub-banner`.
+- `sitemap.xml` — `/paystub/` URL을 추가해 총 5개 URL, `min-wage`·`paystub` lastmod 2026-12-25. 루트 `index.html`의 `google-site-verification` 메타와 GA4는 그대로 유지했습니다.

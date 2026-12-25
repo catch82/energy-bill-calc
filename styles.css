@@ -1571,6 +1571,57 @@ a {
   border-top: 1px dashed var(--border);
 }
 
+/* ---------- 급여명세서 앱 연결 배너 (2026-12-25 추가) ---------- */
+
+.paystub-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--emerald-200);
+  border-radius: var(--radius-sm);
+  background: var(--emerald-50);
+  color: var(--emerald-dark);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.paystub-banner:hover {
+  border-color: var(--emerald);
+  background: var(--emerald-100);
+}
+
+.paystub-banner:focus-visible {
+  outline: 3px solid rgba(5, 150, 105, 0.35);
+  outline-offset: 2px;
+}
+
+.paystub-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.paystub-banner-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.paystub-banner-label {
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.paystub-banner-go {
+  flex: none;
+  font-size: 20px;
+  font-weight: 800;
+}
+
 /* ---------- 공용: 결과 금액(신규 페이지) ---------- */
 
 .result-amount .amount-num--sm {
