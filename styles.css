@@ -1890,3 +1890,649 @@ a {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   2027 공휴일·연차 계산기 (/holiday-leave/) 전용 컴포넌트
+   ========================================================================== */
+
+.hl-stepper {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.hl-stepper .usage-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hl-step {
+  flex: 0 0 48px;
+  width: 48px;
+  min-height: 48px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hl-step:hover {
+  border-color: var(--emerald);
+  color: var(--emerald-dark);
+}
+
+.hl-step:focus-visible {
+  outline: 3px solid rgba(5, 150, 105, 0.35);
+  outline-offset: 2px;
+}
+
+.hl-step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hl-btn-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.hl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--emerald);
+  background: var(--emerald);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.hl-btn--ghost {
+  background: #fff;
+  color: var(--emerald-dark);
+}
+
+.hl-btn:hover {
+  filter: brightness(0.97);
+}
+
+.hl-btn:focus-visible {
+  outline: 3px solid rgba(5, 150, 105, 0.35);
+  outline-offset: 2px;
+}
+
+.hl-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.hl-share-status {
+  min-height: 18px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--emerald-dark);
+  text-align: center;
+}
+
+.hl-share-status.is-error {
+  color: var(--rose-700);
+}
+
+/* 추천 기간 미니 캘린더 */
+.hl-cal {
+  margin-top: 14px;
+}
+
+.hl-cal-head,
+.hl-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.hl-cal-head {
+  margin-bottom: 4px;
+}
+
+.hl-cal-head span {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+}
+
+.hl-cal-head span:first-child {
+  color: #dc2626;
+}
+
+.hl-cal-head span:last-child {
+  color: #2563eb;
+}
+
+.hl-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 46px;
+  padding: 4px 1px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-day small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.hl-day.is-weekend {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.hl-day.is-weekend small {
+  color: #3b82f6;
+}
+
+.hl-day.is-holiday {
+  background: var(--emerald-50);
+  border-color: var(--emerald-200);
+  color: var(--emerald-dark);
+}
+
+.hl-day.is-holiday small {
+  color: var(--emerald-dark);
+}
+
+.hl-day.is-leave {
+  background: var(--orange-50);
+  border-color: #fdba74;
+  color: var(--orange-dark);
+}
+
+.hl-day.is-leave small {
+  color: var(--orange-dark);
+}
+
+.hl-day.is-blank {
+  visibility: hidden;
+}
+
+.hl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.hl-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hl-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.hl-legend i.lg-weekend {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.hl-legend i.lg-holiday {
+  background: var(--emerald-50);
+  border-color: var(--emerald-200);
+}
+
+.hl-legend i.lg-leave {
+  background: var(--orange-50);
+  border-color: #fdba74;
+}
+
+/* 다른 추천 조합 */
+.hl-alts {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.hl-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 12.5px;
+}
+
+.hl-alt b {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.hl-alt span {
+  color: var(--text-3);
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* 황금연휴·연차 효율 랭킹 */
+.hl-rank {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hl-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.hl-rank-item.is-top {
+  border-color: var(--emerald-200);
+  background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+}
+
+.hl-rank-no {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-rank-item.is-top .hl-rank-no {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.hl-rank-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hl-rank-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.hl-rank-title strong {
+  font-weight: 800;
+}
+
+.hl-rank-title .hl-num {
+  color: var(--emerald-dark);
+  font-size: 15px;
+}
+
+.hl-rank-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+.hl-rank-eff {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--emerald-50);
+  color: var(--emerald-dark);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-rank-eff small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* 월별 요약 카드 */
+.hl-month-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hl-month {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  padding: 10px 11px;
+  min-width: 0;
+}
+
+.hl-month.is-top {
+  border-color: var(--emerald-200);
+  background: linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
+}
+
+.hl-month.is-empty {
+  background: var(--surface-2);
+}
+
+.hl-month-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hl-month-top strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.hl-month-top span {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  white-space: nowrap;
+}
+
+.hl-month-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.hl-month-hols {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.hl-month-hols b {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* 공휴일 전체 표 */
+.hl-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.hl-hol-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-hol-table th,
+.hl-hol-table td {
+  padding: 8px 7px;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.hl-hol-table th {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+  background: var(--surface-2);
+  border-bottom: 1.5px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.hl-hol-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.hl-hol-table td:first-child,
+.hl-hol-table th:first-child {
+  white-space: nowrap;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.hl-hol-table td:nth-child(2),
+.hl-hol-table th:nth-child(2) {
+  white-space: nowrap;
+  text-align: center;
+  color: var(--text-2);
+  font-weight: 700;
+}
+
+.hl-hol-table td:nth-child(3) {
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hl-hol-table td:nth-child(4) {
+  color: var(--text-3);
+}
+
+.hl-hol-table tr.is-sub td:nth-child(3) {
+  color: var(--emerald-dark);
+}
+
+.hl-hol-table tr.is-sun td:first-child {
+  color: #dc2626;
+}
+
+.hl-hol-table tr.is-sat td:first-child {
+  color: #1d4ed8;
+}
+
+.hl-tag-sub {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--emerald-100);
+  color: var(--emerald-dark);
+  font-size: 10px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+/* 다른 계산기 링크 */
+.hl-other {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hl-other a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.hl-other a:hover,
+.hl-other a:focus-visible {
+  border-color: var(--emerald);
+}
+
+.hl-other a small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-top: 1px;
+}
+
+.hl-other a span {
+  color: var(--emerald-dark);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* 공유 텍스트 모달 */
+.hl-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.hl-modal-box {
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow: auto;
+  padding: 18px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.hl-modal-box h2 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.hl-modal-box p {
+  font-size: 12.5px;
+  color: var(--text-2);
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+
+.hl-modal-box img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.hl-share-area {
+  width: 100%;
+  min-height: 150px;
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.hl-modal-box .hl-btn {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hl-month-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hl-other {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 920px) {
+  .hl-month-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hl-rank {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .hl-day {
+    min-height: 42px;
+    font-size: 12px;
+  }
+
+  .hl-day small {
+    font-size: 9px;
+  }
+
+  .hl-rank-eff {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+}
