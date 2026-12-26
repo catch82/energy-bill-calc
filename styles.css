@@ -1571,6 +1571,32 @@ a {
   border-top: 1px dashed var(--border);
 }
 
+/* ---------- 이사 준비물 체크리스트 교차 링크 (2026-12-26 추가) ---------- */
+
+.footer-extra {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.footer-extra a {
+  color: var(--emerald-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-extra a:hover {
+  color: var(--emerald);
+}
+
+.footer-extra .footer-extra-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
 /* ---------- 급여명세서 앱 연결 배너 (2026-12-25 추가) ---------- */
 
 .paystub-banner {
